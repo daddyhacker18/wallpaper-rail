@@ -56,7 +56,7 @@ body:
     id: log
     attributes:
       label: Log
-      description: The last lines of ~/Library/Logs/Wallpapers.log from around the time it happened. This is public, so remove anything private first.
+      description: The last lines of the log from around the time it happened. Choose Help › Show Log in Finder to find it. This is public, so remove anything private first.
       render: text
     validations:
       required: false

@@ -1,0 +1,3 @@
+Free, with no trial and no licence key
+Support Wallpaper Rail from the app menu, the menu bar menu or Settings › General
+Identical monitors that come back from sleep under new IDs keep their layout, and one already replaced by a new layout comes back by itself

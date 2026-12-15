@@ -1,0 +1,8 @@
+Free for 14 days, then unlocked with a licence key in Settings › Purchase
+Keeps itself up to date, with beta versions in Settings › General
+Add what's on screen to a collection from the menu bar, the toolbar or the Image menu
+Drag pictures onto a collection to add them
+Storage kept in check, with a slider from Save Space to Faster in Settings › Storage
+Remove Source asks whether to keep its pictures
+Folders outside Pictures are opened once with Allow Access
+Screens stay the right way round under window managers such as Defi, and dragged screens line up

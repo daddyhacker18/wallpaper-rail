@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- What macOS moves into the app's sandbox folder on its first sandboxed run, from where
+     earlier versions kept it. The settings are copied into place by the app itself. -->
+<dict>
+    <key>Move</key>
+    <array>
+        <string>${ApplicationSupport}/Wallpapers</string>
+        <string>${Library}/Logs/Wallpapers.log</string>
+        <string>${Library}/Preferences/com.giles.wallpapers.plist</string>
+        <!-- Moved in only so the app can delete it: the old cache, rebuilt as needed. -->
+        <string>${Caches}/com.giles.wallpapers</string>
+    </array>
+</dict>
+</plist>
