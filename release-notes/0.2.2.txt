@@ -1,0 +1,1 @@
+After a restart, or on moving to another Space, the screens show the wallpapers Wallpaper Rail last put up, not older ones macOS kept for that Space
