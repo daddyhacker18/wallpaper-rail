@@ -179,6 +179,25 @@ enum Rotator {
     // Whatever is waiting goes up now, as when quitting.
     static func flush() { if !unsent.isEmpty { send() } }
 
+    // macOS keeps a wallpaper for each Space on each screen, and the app can only set the one
+    // in front. So another Space, or the one macOS starts on after a restart, can show a
+    // picture from weeks ago. Put back what this layout last showed on any screen showing
+    // something else. Asks macOS directly, not `current`, which believes what was just set.
+    @discardableResult
+    static func putBackLastShown(_ why: String) -> Bool {
+        guard let shown = Layouts.current().lastShown else { return false }
+        var fixed: [String] = []
+        for s in Screens.all() {
+            guard let p = shown[s.key], FileManager.default.fileExists(atPath: p) else { continue }
+            let url = URL(fileURLWithPath: p)
+            if NSWorkspace.shared.desktopImageURL(for: s.screen)?.standardizedFileURL.path == url.standardizedFileURL.path { continue }
+            guard (try? setImage(url, on: s.screen)) != nil else { continue }
+            fixed.append(s.name)
+        }
+        if !fixed.isEmpty { Library.log("\(why): put back what \(fixed.joined(separator: ", ")) last showed") }
+        return !fixed.isEmpty
+    }
+
     // What these screens showed when they were last together, if every file is still there.
     static func lastShown(for l: Layout) -> [String: URL]? {
         guard let shown = l.lastShown, l.screens.allSatisfy({ shown[$0.key] != nil }) else { return nil }

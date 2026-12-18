@@ -145,7 +145,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
             }
         }
+        // Moving to another Space shows that Space's own wallpaper, which the app may not have
+        // set for a long time. Not while the screens are settling: that has its own handling.
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.settle?.isValid != true else { return }
+                if Rotator.putBackLastShown("space changed"), self.gallery?.isOpen == true {
+                    self.gallery?.model.shuffled(problem: nil, byHand: false)
+                }
+            }
+        }
         NSApp.mainMenu = mainMenu()
+        // After a restart macOS may start on a Space with an old wallpaper: what the app last
+        // showed goes back first, so the queue isn't rearranged around a picture it never chose.
+        Rotator.putBackLastShown("started")
         Rotator.syncHeadToScreen()      // the queue starts with whatever is on screen
         Rotator.noteShowing()           // and what is on each screen, to carry over when they change
         screensBefore = Set(Screens.all().map(\.key))
